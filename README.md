@@ -9,6 +9,7 @@ Aplikasi web berbasis **Deep Learning** untuk mengklasifikasikan sentimen ulasan
 * **Tema / Tipe Data:** Technology (`Text Data`)
 * **Dataset:** [Whatssap Reviews Daily Updated (Kaggle)](https://www.kaggle.com/datasets/ashishkumarak/whatssap-reviews-daily-updated)
 * **Repositori:** https://github.com/PanDiy2022/uap-ml-whatsapp-sentiment
+* **Live Demo:** https://whatsapp-sentiment-lstm-gru.streamlit.app/
 
 ---
 
@@ -52,3 +53,42 @@ python -m pip install --upgrade pip
 pip install -r requirements.txt
 
 streamlit run app.py
+```
+
+### Linux / macOS (Bash)
+
+```bash
+git clone [https://github.com/PanDiy2022/uap-ml-whatsapp-sentiment.git](https://github.com/PanDiy2022/uap-ml-whatsapp-sentiment.git)
+cd uap-ml-whatsapp-sentiment
+
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install --upgrade pip
+pip install -r requirements.txt
+
+streamlit run app.py
+```
+
+Setelah server berjalan, buka alamat lokal `http://localhost:8501` di browser.
+
+### Struktur Proyek
+
+```text
+uap-ml-whatsapp-sentiment/
+├── .streamlit/
+│   └── config.toml                # Tema dark slate & aksen emerald
+├── artifacts/
+│   ├── model_lstm.keras           # Model LSTM final (tanpa optimizer state)
+│   ├── model_gru.keras            # Model GRU final (tanpa optimizer state)
+│   ├── model_lstm.weights.h5      # Cadangan bobot LSTM
+│   ├── model_gru.weights.h5       # Cadangan bobot GRU
+│   ├── word_index.json            # Kosakata hasil build dari data train
+│   ├── model_metadata.json        # Konfigurasi arsitektur, metrik, & histori
+│   ├── model_comparison.csv       # Tabel metrik evaluasi akhir
+│   ├── sample_test_reviews.csv    # Sampel test set untuk uji batch
+│   └── *.png                      # Grafik EDA & evaluasi
+├── notebooks/
+│   └── UAP_ML_WhatsApp_LSTM_GRU.ipynb
+├── app.py                         # Aplikasi web Streamlit + LIME
+├── requirements.txt
+└──
