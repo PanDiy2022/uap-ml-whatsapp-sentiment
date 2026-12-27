@@ -1,0 +1,8 @@
+streamlit
+tensorflow; sys_platform != "linux"
+tensorflow-cpu; sys_platform == "linux"
+numpy
+pandas
+matplotlib
+scikit-learn
+lime

@@ -1,0 +1,285 @@
+{
+  "mode": "binary_with_neutral_band",
+  "neutral_low": 0.4,
+  "neutral_high": 0.6,
+  "class_names": [
+    "Negatif",
+    "Positif"
+  ],
+  "architecture": {
+    "max_words": 15000,
+    "max_len": 60,
+    "embed_dim": 64,
+    "rnn_units": 64,
+    "dense_units": 32,
+    "spatial_dropout": 0.4,
+    "dropout_rnn": 0.4,
+    "dropout_dense": 0.3,
+    "l2_reg": 0.0001,
+    "learning_rate": 0.0005,
+    "batch_size": 256,
+    "padding": "pre",
+    "truncating": "post"
+  },
+  "dataset": {
+    "source_url": "https://www.kaggle.com/datasets/ashishkumarak/whatssap-reviews-daily-updated",
+    "total_raw_rows": 1845152,
+    "total_balanced_binary": 120000,
+    "per_class": 60000,
+    "train_size": 96000,
+    "val_size": 12000,
+    "test_size": 12000
+  },
+  "versions": {
+    "tensorflow": "2.22.0",
+    "keras": "3.15.1"
+  },
+  "baseline_3class": {
+    "LSTM": {
+      "accuracy": 0.5919,
+      "f1_weighted": 0.5786,
+      "model_size_mb": 29.95,
+      "params": 2613763
+    },
+    "GRU": {
+      "accuracy": 0.5901,
+      "f1_weighted": 0.5803,
+      "model_size_mb": 29.81,
+      "params": 2601603
+    }
+  },
+  "comparison": [
+    {
+      "Model": "LSTM",
+      "Parameters": 995137,
+      "Train Time (s)": 27.25,
+      "Infer Time 12k (s)": 0.434,
+      "Accuracy": 0.8018,
+      "Precision (Weighted)": 0.8022,
+      "Recall (Weighted)": 0.8018,
+      "F1-Score (Weighted)": 0.8018,
+      "F1-Score (Macro)": 0.8018,
+      "ROC-AUC": 0.8769,
+      "Model Size (MB)": 11.43
+    },
+    {
+      "Model": "GRU",
+      "Parameters": 987073,
+      "Train Time (s)": 25.74,
+      "Infer Time 12k (s)": 0.349,
+      "Accuracy": 0.8011,
+      "Precision (Weighted)": 0.8013,
+      "Recall (Weighted)": 0.8011,
+      "F1-Score (Weighted)": 0.8011,
+      "F1-Score (Macro)": 0.8011,
+      "ROC-AUC": 0.8759,
+      "Model Size (MB)": 11.33
+    }
+  ],
+  "classification_reports": {
+    "LSTM": {
+      "Negatif": {
+        "precision": 0.7913449163449163,
+        "recall": 0.8198333333333333,
+        "f1-score": 0.8053372626064178,
+        "support": 6000.0
+      },
+      "Positif": {
+        "precision": 0.8131051175656985,
+        "recall": 0.7838333333333334,
+        "f1-score": 0.7982009504412763,
+        "support": 6000.0
+      },
+      "accuracy": 0.8018333333333333,
+      "macro avg": {
+        "precision": 0.8022250169553073,
+        "recall": 0.8018333333333334,
+        "f1-score": 0.801769106523847,
+        "support": 12000.0
+      },
+      "weighted avg": {
+        "precision": 0.8022250169553075,
+        "recall": 0.8018333333333333,
+        "f1-score": 0.801769106523847,
+        "support": 12000.0
+      }
+    },
+    "GRU": {
+      "Negatif": {
+        "precision": 0.7935012185215272,
+        "recall": 0.814,
+        "f1-score": 0.8036199095022625,
+        "support": 6000.0
+      },
+      "Positif": {
+        "precision": 0.8090675791274594,
+        "recall": 0.7881666666666667,
+        "f1-score": 0.798480371464753,
+        "support": 6000.0
+      },
+      "accuracy": 0.8010833333333334,
+      "macro avg": {
+        "precision": 0.8012843988244933,
+        "recall": 0.8010833333333334,
+        "f1-score": 0.8010501404835078,
+        "support": 12000.0
+      },
+      "weighted avg": {
+        "precision": 0.8012843988244933,
+        "recall": 0.8010833333333334,
+        "f1-score": 0.8010501404835079,
+        "support": 12000.0
+      }
+    }
+  },
+  "confusion_matrices": {
+    "LSTM": [
+      [
+        4919,
+        1081
+      ],
+      [
+        1297,
+        4703
+      ]
+    ],
+    "GRU": [
+      [
+        4884,
+        1116
+      ],
+      [
+        1271,
+        4729
+      ]
+    ]
+  },
+  "histories": {
+    "LSTM": {
+      "accuracy": [
+        0.741489589214325,
+        0.8069687485694885,
+        0.8197500109672546,
+        0.8267916440963745,
+        0.8339895606040955,
+        0.838895857334137
+      ],
+      "loss": [
+        0.539388120174408,
+        0.4507926106452942,
+        0.42837706208229065,
+        0.41381147503852844,
+        0.39856359362602234,
+        0.3886292278766632
+      ],
+      "val_accuracy": [
+        0.793583333492279,
+        0.799833357334137,
+        0.7979999780654907,
+        0.7986666560173035,
+        0.7994166612625122,
+        0.7978333234786987
+      ],
+      "val_loss": [
+        0.4622589945793152,
+        0.4487661123275757,
+        0.44846874475479126,
+        0.4498662054538727,
+        0.451494961977005,
+        0.45389875769615173
+      ],
+      "learning_rate": [
+        0.0005000000237487257,
+        0.0005000000237487257,
+        0.0005000000237487257,
+        0.0005000000237487257,
+        0.0002500000118743628,
+        0.0001250000059371814
+      ]
+    },
+    "GRU": {
+      "accuracy": [
+        0.7347187399864197,
+        0.8063020706176758,
+        0.8193125128746033,
+        0.8276979327201843,
+        0.835604190826416,
+        0.8420624732971191
+      ],
+      "loss": [
+        0.5473111867904663,
+        0.453696608543396,
+        0.4291052520275116,
+        0.4136313796043396,
+        0.39817601442337036,
+        0.3882392644882202
+      ],
+      "val_accuracy": [
+        0.7895833253860474,
+        0.7990833520889282,
+        0.7986666560173035,
+        0.7994166612625122,
+        0.7945833206176758,
+        0.7950000166893005
+      ],
+      "val_loss": [
+        0.47154223918914795,
+        0.4523574113845825,
+        0.45058101415634155,
+        0.4536398649215698,
+        0.45725876092910767,
+        0.4592360556125641
+      ],
+      "learning_rate": [
+        0.0005000000237487257,
+        0.0005000000237487257,
+        0.0005000000237487257,
+        0.0005000000237487257,
+        0.0002500000118743628,
+        0.0001250000059371814
+      ]
+    }
+  },
+  "error_samples": [
+    {
+      "aktual": "Positif",
+      "pred_lstm": "Negatif",
+      "prob_lstm_pos": 0.3184,
+      "pred_gru": "Negatif",
+      "prob_gru_pos": 0.3032,
+      "text": "I don't want to lose anything from my WhatsApp"
+    },
+    {
+      "aktual": "Negatif",
+      "pred_lstm": "Positif",
+      "prob_lstm_pos": 0.6039,
+      "pred_gru": "Negatif",
+      "prob_gru_pos": 0.4648,
+      "text": "xxx,xxxx nageso hamu"
+    },
+    {
+      "aktual": "Positif",
+      "pred_lstm": "Negatif",
+      "prob_lstm_pos": 0.1989,
+      "pred_gru": "Negatif",
+      "prob_gru_pos": 0.2148,
+      "text": "I am downloading whatsappAfter entering the number it is not turning onI can't tell who to talk to and what to do now \ud83d\ude2dIf you told me how I would do it"
+    },
+    {
+      "aktual": "Positif",
+      "pred_lstm": "Negatif",
+      "prob_lstm_pos": 0.1922,
+      "pred_gru": "Negatif",
+      "prob_gru_pos": 0.1796,
+      "text": "this happens good but why in every 15 days or in 20 days we have to update you have that problem that update station process and delete are all memory so I cannot means Sahan nahi "
+    },
+    {
+      "aktual": "Positif",
+      "pred_lstm": "Negatif",
+      "prob_lstm_pos": 0.2031,
+      "pred_gru": "Negatif",
+      "prob_gru_pos": 0.1716,
+      "text": "it's not disappointing am okay with it"
+    }
+  ]
+}
